@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Crop Advisory</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+/* Reset and Base Styles */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f0f8f0 0%, #e8f5e8 100%);
+    color: #2c5530;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Color Variables */
+:root {
+    --primary-green: #4CAF50;
+    --light-green: #81C784;
+    --dark-green: #2E7D32;
+    --white: #FFFFFF;
+    --light-gray: #F5F5F5;
+    --text-dark: #2c5530;
+    --text-light: #666;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Page Management */
+.page { display: none; min-height: 100vh; padding: 80px 2rem; }
+.page.active { display: block; animation: fadeIn 0.5s ease-out; }
+
+/* Page Header */
+.page-header { text-align: center; margin-bottom: 3rem; }
+.page-header h2 { font-size: 2.5rem; color: var(--text-dark); margin-bottom: 0.5rem; }
+.page-header p { font-size: 1.1rem; color: var(--text-light); }
+
+/* Advisory Container */
+.advisory-container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+.advisory-content {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: var(--shadow-hover);
+}
+
+/* Summary Card */
+.advisory-summary { text-align: center; margin-bottom: 3rem; }
+.summary-card {
+    background: linear-gradient(135deg, var(--light-green), var(--primary-green));
+    color: var(--white);
+    border-radius: 15px;
+    padding: 2rem;
+    display: inline-block;
+}
+.summary-card h3 { margin-bottom: 1rem; font-size: 1.5rem; }
+.score-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--primary-green);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 2rem;
+    font-weight: 700;
+}
+.score-circle small { font-size: 1rem; opacity: 0.7; }
+
+/* Advisory Sections */
+.advisory-sections { margin-bottom: 3rem; }
+.advisory-section {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: var(--light-gray);
+    border-radius: 15px;
+}
+.advisory-section h3 {
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Recommendations */
+.recommendation-list { display: flex; flex-direction: column; gap: 1rem; }
+.recommendation-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--white);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+.rec-icon { font-size: 1.5rem; min-width: 30px; }
+.rec-icon.positive { color: var(--primary-green); }
+.rec-icon.warning { color: #FF9800; }
+.rec-content h4 { color: var(--text-dark); margin-bottom: 0.5rem; }
+.rec-content p { color: var(--text-light); line-height: 1.5; }
+
+/* Weather Alerts */
+.weather-alerts { display: flex; flex-direction: column; gap: 1rem; }
+.alert-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 10px;
+    border-left: 4px solid;
+}
+.alert-card.warning { background: #FFF3E0; border-left-color: #FF9800; color: #E65100; }
+.alert-card.info { background: #E3F2FD; border-left-color: #2196F3; color: #1565C0; }
+.alert-card i { font-size: 1.5rem; }
+
+/* Price Forecast */
+.price-forecast { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.price-card {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+.price-card h4 { color: var(--text-dark); margin-bottom: 0.5rem; }
+.price { font-size: 1.5rem; font-weight: 700; color: var(--primary-green); margin-bottom: 0.5rem; }
+.trend {
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+.trend.positive { background: #e8f5e8; color: var(--dark-green); }
+.trend.negative { background: #ffebee; color: #c62828; }
+.trend.neutral { background: var(--light-gray); color: var(--text-light); }
+
+/* Advisory Actions */
+.advisory-actions { display: flex; justify-content: center; gap: 2rem; margin-top: 2rem; }
+.action-btn {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+}
+.action-btn.primary { background: var(--primary-green); color: var(--white); }
+.action-btn.primary:hover { background: var(--dark-green); transform: translateY(-2px); }
+.action-btn.secondary { background: var(--white); color: var(--primary-green); border: 2px solid var(--primary-green); }
+.action-btn.secondary:hover { background: var(--primary-green); color: var(--white); }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .advisory-actions { flex-direction: column; align-items: center; }
+    .page-header h2 { font-size: 2rem; }
+    .price-forecast { grid-template-columns: 1fr; }
+}
+
+/* Animations */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Chatbot Styles (optional: if you want both pages) */
+/* You can add your previous chatbot CSS here if needed */
+</style>
+</head>
+<body>
+
+<!-- Advisory Page -->
+<div id="advisory" class="page active">
+    <div class="advisory-container">
+        <div class="page-header">
+            <h2>AI-Generated Advisory</h2>
+            <p>Personalized recommendations for your crop</p>
+        </div>
+        
+        <div class="advisory-content">
+            <!-- Summary -->
+            <div class="advisory-summary">
+                <div class="summary-card">
+                    <h3>Crop Health Score</h3>
+                    <div class="score-circle">
+                        <span id="healthScore">85</span>
+                        <small>/100</small>
+                    </div>
+                    <p>Good condition with minor improvements needed</p>
+                </div>
+            </div>
+
+            <!-- Advisory Sections -->
+            <div class="advisory-sections">
+                <div class="advisory-section">
+                    <h3><i class="fas fa-seedling"></i> Best Practices</h3>
+                    <div class="recommendation-list">
+                        <div class="recommendation-item">
+                            <div class="rec-icon positive">✅</div>
+                            <div class="rec-content">
+                                <h4>Fertilizer Application</h4>
+                                <p>Apply 50kg urea per acre during the flowering stage. Mix with soil to avoid nitrogen loss.</p>
+                            </div>
+                        </div>
+                        <div class="recommendation-item">
+                            <div class="rec-icon positive">✅</div>
+                            <div class="rec-content">
+                                <h4>Irrigation Schedule</h4>
+                                <p>Water every 5-7 days. Increase frequency during flowering and grain filling stages.</p>
+                            </div>
+                        </div>
+                        <div class="recommendation-item">
+                            <div class="rec-icon warning">⚠️</div>
+                            <div class="rec-content">
+                                <h4>Pest Control</h4>
+                                <p>Monitor for aphids and rust. Apply neem oil spray if infestation is detected.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="advisory-section">
+                    <h3><i class="fas fa-cloud-sun"></i> Weather Alerts</h3>
+                    <div class="weather-alerts">
+                        <div class="alert-card warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <div>
+                                <h4>Heat Wave Alert</h4>
+                                <p>Temperature expected to reach 42°C in next 3 days. Increase irrigation frequency.</p>
+                            </div>
+                        </div>
+                        <div class="alert-card info">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <h4>Rain Forecast</h4>
+                                <p>Light rain expected in 5 days. Reduce irrigation accordingly.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="advisory-section">
+                    <h3><i class="fas fa-chart-line"></i> Market Price Forecast</h3>
+                    <div class="price-forecast">
+                        <div class="price-card">
+                            <h4>Next Week</h4>
+                            <p class="price">₹2,200/quintal</p>
+                            <span class="trend positive">+₹50</span>
+                        </div>
+                        <div class="price-card">
+                            <h4>Next Month</h4>
+                            <p class="price">₹2,350/quintal</p>
+                            <span class="trend positive">+₹200</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="advisory-actions">
+                <button class="action-btn primary"><i class="fas fa-volume-up"></i> Listen</button>
+                <button class="action-btn secondary"><i class="fas fa-share"></i> Share</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

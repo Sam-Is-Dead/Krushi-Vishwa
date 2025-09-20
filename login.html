@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrushiVishwa - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+    <div class="login-background">
+        <div class="logo-container">
+            <i class="fas fa-seedling logo"></i>
+        </div>
+        
+        <h1 class="app-name">KrushiVishwa</h1>
+        <p class="tagline">Empowering Indian Farmers with AI-Driven Agricultural Solutions</p>
+
+        <div class="login-container">
+            <div class="login-card">
+                <div class="tabs">
+                    <button class="tab active" id="loginTab">Login</button>
+                    <button class="tab" id="registerTab">Register</button>
+                </div>
+
+                <div class="alert" id="alertMessage"></div>
+
+                <h2 class="welcome-text">Welcome Back</h2>
+
+                <form id="loginForm">
+                    <div class="input-group">
+                        <i class="fas fa-user icon"></i>
+                        <input type="text" placeholder="Email or Phone" id="username" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock icon"></i>
+                        <input type="password" placeholder="Password" id="password" required>
+                    </div>
+                    <button type="submit" id="loginButton">
+                        <i class="fas fa-sign-in-alt"></i> 
+                        <span>Login</span>
+                    </button>
+                </form>
+
+                <div class="demo-section">
+                    <p>Or try our demo</p>
+                </div>
+
+                <button type="button" id="demoLogin" class="demo-btn">
+                    <i class="fas fa-user-check"></i> 
+                    Skip Login - Demo Mode
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+</html>

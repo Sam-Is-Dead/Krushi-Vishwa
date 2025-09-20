@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop Input Form - Smart Crop Advisory</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    /* Reset and Base Styles */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #f0f8f0 0%, #e8f5e8 100%);
+        color: #2c5530;
+        line-height: 1.6;
+        overflow-x: hidden;
+        padding: 20px;
+        position: relative;
+    }
+
+    /* Color Variables */
+    :root {
+        --primary-green: #4CAF50;
+        --light-green: #81C784;
+        --dark-green: #2E7D32;
+        --white: #FFFFFF;
+        --light-gray: #F5F5F5;
+        --text-dark: #2c5530;
+        --text-light: #666;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --shadow-hover: 0 8px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Page Management */
+    .page {
+        display: block;
+        min-height: 100vh;
+        padding-top: 40px;
+    }
+
+    /* Form Styles */
+    .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .page-header h2 {
+        font-size: 2.5rem;
+        color: var(--text-dark);
+        margin-bottom: 0.5rem;
+    }
+
+    .page-header p {
+        font-size: 1.1rem;
+        color: var(--text-light);
+    }
+
+    .form-container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: var(--white);
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: var(--shadow-hover);
+        position: relative;
+        z-index: 1;
+    }
+
+    .form-section {
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid var(--light-gray);
+    }
+
+    .form-section:last-child {
+        border-bottom: none;
+    }
+
+    .form-section h3 {
+        color: var(--text-dark);
+        margin-bottom: 1.5rem;
+        font-size: 1.3rem;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+        position: relative;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--text-dark);
+        font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 1rem;
+        border: 2px solid var(--light-green);
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: border-color 0.3s ease;
+        background: var(--white);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: var(--primary-green);
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    /* Location Styles */
+    .location-options {
+        margin-bottom: 2rem;
+    }
+
+    .location-toggle {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        border-radius: 10px;
+        overflow: hidden;
+        background: var(--light-gray);
+    }
+
+    .location-btn {
+        flex: 1;
+        padding: 1rem;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .location-btn.active {
+        background: var(--primary-green);
+        color: var(--white);
+    }
+
+    .location-section {
+        padding: 1.5rem;
+        background: var(--white);
+        border-radius: 10px;
+        border: 2px solid var(--light-green);
+    }
+
+    .location-status {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem;
+        background: var(--light-gray);
+        border-radius: 8px;
+        margin-bottom: 1rem;
+    }
+
+    .location-status i {
+        color: var(--primary-green);
+    }
+
+    .detected-location {
+        background: var(--light-gray);
+        padding: 1.5rem;
+        border-radius: 10px;
+        border-left: 4px solid var(--primary-green);
+    }
+
+    .detected-location h4 {
+        color: var(--text-dark);
+        margin-bottom: 0.5rem;
+    }
+
+    .detected-location p {
+        color: var(--text-light);
+        margin-bottom: 1rem;
+    }
+
+    .btn-secondary {
+        background: var(--white);
+        color: var(--primary-green);
+        border: 2px solid var(--primary-green);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-right: 0.5rem;
+    }
+
+    .btn-secondary:hover {
+        background: var(--primary-green);
+        color: var(--white);
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 1.2rem;
+        background: var(--primary-green);
+        color: var(--white);
+        border: none;
+        border-radius: 10px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .submit-btn:hover {
+        background: var(--dark-green);
+        transform: translateY(-2px);
+    }
+
+    /* Floating Leaf Styles */
+    .floating-elements {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        overflow: hidden;
+        z-index: 0;
+    }
+
+    .floating-leaf {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        background: var(--light-green);
+        border-radius: 50% 0;
+        opacity: 0.3;
+        animation: float 6s ease-in-out infinite, rotateLeaf 4s linear infinite;
+    }
+
+    .floating-leaf:nth-child(1) {
+        top: 20%;
+        left: 10%;
+        animation-delay: 0s, 0s;
+    }
+
+    .floating-leaf:nth-child(2) {
+        top: 60%;
+        right: 14%;
+        animation-delay: 2s, 1s;
+    }
+
+    .floating-leaf:nth-child(3) {
+        bottom: 30%;
+        left: 15%;
+        animation-delay: 4s, 2s;
+    }
+
+    
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+    }
+
+    @keyframes rotateLeaf {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+        .page-header h2 {
+            font-size: 2rem;
+        }
+        .location-toggle {
+            flex-direction: column;
+        }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Leaves -->
+  <div class="floating-elements">
+    <div class="floating-leaf"></div>
+    <div class="floating-leaf"></div>
+    <div class="floating-leaf"></div>
+  </div>
+
+  <div id="crop-input" class="page">
+    <div class="crop-input-container">
+      <div class="page-header">
+        <h2>Crop Input Form</h2>
+        <p>Enter your crop details to get personalized advisory</p>
+      </div>
+
+      <div class="form-container">
+        <form id="cropForm" onsubmit="submitCropData(event)">
+          <!-- Crop Information -->
+          <div class="form-section">
+            <h3>Crop Information</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Crop Name</label>
+                <select id="cropName" required>
+                  <option value="">Select Crop</option>
+                  <option value="wheat">Wheat</option>
+                  <option value="rice">Rice</option>
+                  <option value="maize">Maize</option>
+                  <option value="sugarcane">Sugarcane</option>
+                  <option value="cotton">Cotton</option>
+                  <option value="soybean">Soybean</option>
+                  <option value="groundnut">Groundnut</option>
+                  <option value="mustard">Mustard</option>
+                  <option value="potato">Potato</option>
+                  <option value="onion">Onion</option>
+                  <option value="tomato">Tomato</option>
+                  <option value="brinjal">Brinjal</option>
+                  <option value="chilli">Chilli</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Soil Type</label>
+                <select id="soilType" required>
+                  <option value="">Select Soil Type</option>
+                  <option value="clay">Clay Soil</option>
+                  <option value="sandy">Sandy Soil</option>
+                  <option value="loamy">Loamy Soil</option>
+                  <option value="silty">Silty Soil</option>
+                  <option value="black">Black Soil</option>
+                  <option value="red">Red Soil</option>
+                  <option value="alluvial">Alluvial Soil</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Fertilizer Used</label>
+                <select id="fertilizer" required>
+                  <option value="">Select Fertilizer</option>
+                  <option value="urea">Urea</option>
+                  <option value="dap">DAP (Diammonium Phosphate)</option>
+                  <option value="npk">NPK Complex</option>
+                  <option value="organic">Organic Manure</option>
+                  <option value="vermicompost">Vermicompost</option>
+                  <option value="farmyard">Farmyard Manure</option>
+                  <option value="none">No Fertilizer</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Pesticide Used</label>
+                <select id="pesticide">
+                  <option value="">Select Pesticide (Optional)</option>
+                  <option value="neem">Neem Oil</option>
+                  <option value="pyrethrin">Pyrethrin</option>
+                  <option value="carbaryl">Carbaryl</option>
+                  <option value="malathion">Malathion</option>
+                  <option value="organic">Organic Pesticide</option>
+                  <option value="none">No Pesticide</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Location Information -->
+          <div class="form-section">
+            <h3>Location Information</h3>
+            <div class="location-options">
+              <div class="location-toggle">
+                <button type="button" class="location-btn active" onclick="toggleLocationMethod('auto')">
+                  <i class="fas fa-map-marker-alt"></i> Auto Detect Location
+                </button>
+                <button type="button" class="location-btn" onclick="toggleLocationMethod('manual')">
+                  <i class="fas fa-edit"></i> Manual Entry
+                </button>
+              </div>
+              <div id="autoLocation" class="location-section">
+                <div class="location-status">
+                  <i class="fas fa-spinner fa-spin" id="locationSpinner"></i>
+                  <span id="locationStatus">Detecting your location...</span>
+                </div>
+                <div class="detected-location" id="detectedLocation" style="display: none;">
+                  <h4>Detected Location:</h4>
+                  <p id="detectedAddress"></p>
+                  <button type="button" class="btn-secondary" onclick="useDetectedLocation()">Use This Location</button>
+                  <button type="button" class="btn-secondary" onclick="toggleLocationMethod('manual')">Enter Manually</button>
+                </div>
+              </div>
+              <div id="manualLocation" class="location-section" style="display: none;">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>State</label>
+                    <select id="manualState" required>
+                      <option value="">Select State</option>
+                      <option value="maharashtra">Maharashtra</option>
+                      <option value="punjab">Punjab</option>
+                      <option value="haryana">Haryana</option>
+                      <option value="gujarat">Gujarat</option>
+                      <option value="rajasthan">Rajasthan</option>
+                      <option value="karnataka">Karnataka</option>
+                      <option value="tamilnadu">Tamil Nadu</option>
+                      <option value="andhra">Andhra Pradesh</option>
+                      <option value="telangana">Telangana</option>
+                      <option value="bihar">Bihar</option>
+                      <option value="uttar">Uttar Pradesh</option>
+                      <option value="westbengal">West Bengal</option>
+                      <option value="odisha">Odisha</option>
+                      <option value="madhyapradesh">Madhya Pradesh</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>District</label>
+                    <input type="text" id="manualDistrict" placeholder="Enter District" required>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Village/Taluka</label>
+                    <input type="text" id="manualVillage" placeholder="Enter Village/Taluka" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Pincode</label>
+                    <input type="text" id="manualPincode" placeholder="Enter Pincode" pattern="[0-9]{6}">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Farm Size (acres)</label>
+                <input type="number" id="farmSize" placeholder="Enter farm size" min="0.1" step="0.1" required>
+              </div>
+              <div class="form-group">
+                <label>Planting Date</label>
+                <input type="date" id="plantingDate" required>
+              </div>
+            </div>
+          </div>
+
+          <!-- Additional Information -->
+          <div class="form-section">
+            <h3>Additional Information</h3>
+            <div class="form-group">
+              <label>Irrigation Method</label>
+              <select id="irrigation">
+                <option value="">Select Irrigation Method</option>
+                <option value="flood">Flood Irrigation</option>
+                <option value="drip">Drip Irrigation</option>
+                <option value="sprinkler">Sprinkler Irrigation</option>
+                <option value="rainfed">Rainfed</option>
+                <option value="manual">Manual Watering</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Current Issues (if any)</label>
+              <textarea id="currentIssues" placeholder="Describe any current problems with your crop..."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <i class="fas fa-magic"></i>
+            Get AI Advisory
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Location Toggle Logic ---
+    function toggleLocationMethod(method) {
+      document.querySelectorAll('.location-btn').forEach(btn => btn.classList.remove('active'));
+      if (method === 'auto') {
+        document.querySelector('.location-btn:nth-child(1)').classList.add('active');
+        document.getElementById('autoLocation').style.display = 'block';
+        document.getElementById('manualLocation').style.display = 'none';
+      } else {
+        document.querySelector('.location-btn:nth-child(2)').classList.add('active');
+        document.getElementById('autoLocation').style.display = 'none';
+        document.getElementById('manualLocation').style.display = 'block';
+      }
+    }
+
+    function useDetectedLocation() {
+      alert("Using detected location for advisory!");
+    }
+
+    function submitCropData(event) {
+      event.preventDefault();
+      alert("Form submitted! (Connect this to your Flask API)");
+    }
+  </script>
+</body>
+</html>

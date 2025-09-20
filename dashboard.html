@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Dashboard</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">Farmer Dashboard</h1>
+            <p class="subtitle">Welcome back! Here's your farming overview</p>
+        </header>
+
+        <!-- Main Dashboard Cards -->
+        <div class="dashboard-grid">
+            <!-- Current Crop Card -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=300&h=200&fit=crop" alt="Wheat grains" class="crop-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Current Crop</h3>
+                    <h2 class="crop-name">Wheat</h2>
+                    <p class="crop-status">Growing Season</p>
+                </div>
+            </div>
+
+            <!-- Yield Forecast Card -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=300&h=200&fit=crop" alt="Wheat field" class="crop-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Yield Forecast</h3>
+                    <h2 class="forecast-value">2.5 tons/acre</h2>
+                    <p class="forecast-change positive">+15% from last year</p>
+                </div>
+            </div>
+
+            <!-- Weather Card -->
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&h=200&fit=crop" alt="Cloudy sky over mountains" class="crop-image">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Weather</h3>
+                    <h2 class="weather-status">Partly Cloudy</h2>
+                    <p class="weather-details">25°C, 60% humidity</p>
+                </div>
+            </div>
+
+
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="btn btn-primary" onclick="getAdvisory()">
+                <span class="btn-icon">+</span>
+                Get Advisory
+            </button>
+            <button class="btn btn-secondary" onclick="viewMarketTrends()">
+                <span class="btn-icon">📈</span>
+                View Market Trends
+            </button>
+            <button class="btn btn-primary" onclick="exportData()">
+                <span class="btn-icon">⬇</span>
+                Export My Data
+            </button>
+        </div>
+
+        <!-- Quick Tips Section -->
+        <section class="quick-tips">
+            <h2 class="section-title">Quick Tips</h2>
+            <div class="tips-grid">
+                <!-- Tip 1 -->
+                <div class="tip-card">
+                    <div class="tip-image">
+                        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=300&h=200&fit=crop" alt="Watering crops" class="tip-img">
+                    </div>
+                    <div class="tip-icon">
+                        <div class="icon-circle green">
+                            <span class="icon">💧</span>
+                        </div>
+                    </div>
+                    <div class="tip-content">
+                        <p class="tip-text">Water your crops early morning for better absorption</p>
+                    </div>
+                </div>
+
+                <!-- Tip 2 -->
+                <div class="tip-card">
+                    <div class="tip-image">
+                        <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=300&h=200&fit=crop" alt="Pest inspection" class="tip-img">
+                    </div>
+                    <div class="tip-icon">
+                        <div class="icon-circle green">
+                            <span class="icon">🛡️</span>
+                        </div>
+                    </div>
+                    <div class="tip-content">
+                        <p class="tip-text">Check for pest infestation every 3 days</p>
+                    </div>
+                </div>
+
+                <!-- Tip 3 -->
+                <div class="tip-card">
+                    <div class="tip-image">
+                        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=300&h=200&fit=crop" alt="Organic fertilizer" class="tip-img">
+                    </div>
+                    <div class="tip-icon">
+                        <div class="icon-circle green">
+                            <span class="icon">🌿</span>
+                        </div>
+                    </div>
+                    <div class="tip-content">
+                        <p class="tip-text">Apply organic fertilizer during flowering stage</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soil Health Analysis</title>
+    <link rel="stylesheet" href="css/soil-health.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">Soil Health Analysis</h1>
+            <p class="subtitle">Upload your soil report or enter data manually for analysis</p>
+        </header>
+
+        <!-- Upload Section -->
+        <section class="upload-section">
+            <h2 class="upload-title">Upload Soil Report Photo</h2>
+            <div class="upload-area" id="uploadArea">
+                <input type="file" class="file-input" id="fileInput" accept=".jpg,.jpeg,.png,.webp">
+                <div class="upload-icon">
+                    📷
+                </div>
+                <p class="upload-text">Click to upload soil report photo or drag & drop</p>
+                <p class="upload-formats">Supported formats: JPG, PNG, JPEG, WebP</p>
+            </div>
+            <div class="file-preview" id="filePreview" style="display: none;">
+                <img id="previewImage" alt="Uploaded soil report">
+                <button class="remove-file" id="removeFile">×</button>
+            </div>
+        </section>
+
+        <!-- Manual Entry Section -->
+        <section class="manual-section">
+            <h2 class="manual-title">Manual Entry</h2>
+            <form id="soilAnalysisForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="phLevel">pH Level</label>
+                        <input type="number" class="form-input" id="phLevel" placeholder="6.5" step="0.1" min="0" max="14">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="nitrogen">Nitrogen (N) - ppm</label>
+                        <input type="number" class="form-input" id="nitrogen" placeholder="120" min="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="phosphorus">Phosphorus (P) - ppm</label>
+                        <input type="number" class="form-input" id="phosphorus" placeholder="25" min="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="potassium">Potassium (K) - ppm</label>
+                        <input type="number" class="form-input" id="potassium" placeholder="180" min="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="organicMatter">Organic Matter (%)</label>
+                        <input type="number" class="form-input" id="organicMatter" placeholder="2.5" step="0.1" min="0" max="100">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="soilMoisture">Soil Moisture (%)</label>
+                        <input type="number" class="form-input" id="soilMoisture" placeholder="45" step="0.1" min="0" max="100">
+                    </div>
+                </div>
+                
+                <button type="submit" class="analyze-btn" id="analyzeBtn">
+                    🔬 Analyze Soil Health
+                </button>
+            </form>
+        </section>
+
+        <!-- Results Section (Hidden initially) -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <h2 class="results-title">Soil Analysis Results</h2>
+            <div class="results-grid" id="resultsGrid">
+                <!-- Results will be populated by JavaScript -->
+            </div>
+            <div class="recommendations" id="recommendations">
+                <!-- Recommendations will be populated by JavaScript -->
+            </div>
+        </section>
+    </div>
+
+    <script src="js/soil-health.js"></script>
+</body>
+</html>
